@@ -142,14 +142,14 @@ export default function Home() {
           </div>
 
           {/* Hero Section */}
-          <div className="w-full flex px-4 py-8 flex-col-reverse md:grid md:grid-cols-2 bg-[rgb(20,20,20)] md:pl-16 md:pr-0 md:py-0 gap-14">
+          <div className="w-full flex px-4 py-8 flex-col-reverse md:grid md:grid-cols-2 bg-[rgb(20,20,20)] md:pl-10 md:pr-0 md:py-0 gap-10">
             {/* Banner Content Section */}
-            <div className="flex flex-col justify-center gap-8">
-              <div className="grid gap-3 md:gap-5">
-                <h1 className="font-semibold text-[28px] md:text-[46px] leading-[120%] tracking-normal text-white">
-                  Discover Your Dream Property with Estatein
+            <div className="flex flex-col justify-center gap-6">
+              <div className="grid gap-3 md:gap-4">
+                <h1 className="font-semibold text-[22px] md:text-[32px] leading-[130%] tracking-tight text-white">
+                  Discover Your Dream Property with Talha Builders
                 </h1>
-                <p className="font-medium text-[14px] md:text-base leading-[150%] tracking-normal text-[#999999]">
+                <p className="font-medium text-[14px] md:text-[15px] leading-[150%] tracking-normal text-[#999999]">
                   Your journey to finding the perfect property begins here.
                   Explore our listings to find the home that matches your
                   dreams.
@@ -161,7 +161,7 @@ export default function Home() {
                 <Button asChild>
                   <Link
                     href="/about"
-                    className="border border-[rgba(38,38,38,1)] text-white px-5 py-5 md:py-3.5 font-medium text-sm leading-[150%] tracking-normal duration-300 hover:bg-[#703bf7] transition-all hover:border-[#703bf7]"
+                    className="border border-[rgba(38,38,38,1)] text-white px-4 py-3 md:py-2.5 font-medium text-[13px] leading-[150%] tracking-normal duration-300 hover:bg-[#703bf7] transition-all hover:border-[#703bf7]"
                   >
                     Learn More
                   </Link>
@@ -169,9 +169,9 @@ export default function Home() {
                 <Button asChild>
                   <Link
                     href="/properties"
-                    className="font-medium text-sm leading-[150%] tracking-normal bg-[#703bf7] border border-[#703bf7] text-white px-5 py-5 md:py-3.5 transition-colors duration-300 hover:bg-[#141414] hover:border-[rgba(38,38,38,1)]"
+                    className="font-medium text-[13px] leading-[150%] tracking-normal bg-[#703bf7] border border-[#703bf7] text-white px-4 py-3 md:py-2.5 transition-colors duration-300 hover:bg-[#141414] hover:border-[rgba(38,38,38,1)]"
                   >
-                    Browse Properties
+                    Browse Projects
                   </Link>
                 </Button>
               </div>
@@ -181,12 +181,12 @@ export default function Home() {
                 {stats.map((stat, index) => (
                   <div
                     key={index}
-                    className="grid gap-0.5 px-3 py-3.5 bg-[rgba(26,26,26,1)] border border-[rgba(38,38,38,1)] rounded-lg"
+                    className="grid gap-0.5 px-3 py-2.5 bg-[rgba(26,26,26,1)] border border-[rgba(38,38,38,1)] rounded-lg"
                   >
-                    <h6 className="font-bold text-center md:text-start text-[30px] leading-[150%] tracking-normal">
+                    <h6 className="font-bold text-center md:text-start text-[24px] leading-[150%] tracking-normal">
                       {stat.key === "customer" ? customer : stat.value}+
                     </h6>
-                    <p className="text-[#999999] text-center md:text-start font-medium text-base leading-[150%] tracking-normal">
+                    <p className="text-[#999999] text-center md:text-start font-medium text-sm leading-[150%] tracking-normal">
                       {stat.label}
                     </p>
                   </div>
@@ -215,17 +215,15 @@ export default function Home() {
         </section>
 
         {content.map((section, idx) => (
-          <section key={idx} className="w-full grid bg-[rgb(20,20,20)] gap-6 px-4 py-6 md:px-16 md:py-10">
+          <section key={idx} className="w-full grid bg-[rgb(20,20,20)] gap-6 px-4 py-6 md:px-16 md:py-8">
             <div className='w-full grid'>
-
-              {/* Header */}
               <StarIcon />
               <div className="w-full flex flex-col md:flex-row items-center justify-between gap-4">
                 <aside className="w-full grid gap-1 md:max-w-5xl">
-                  <h1 className="font-semibold text-[28px] md:text-[38px] leading-[150%] tracking-normal text-white">
+                  <h1 className="font-semibold text-[20px] md:text-[28px] leading-[150%] tracking-normal text-white">
                     {section.title}
                   </h1>
-                  <p className="text-[#999999] font-medium text-[14px] md:text-base leading-[150%] tracking-normal">
+                  <p className="text-[#999999] font-medium text-[14px] md:text-[15px] leading-[150%] tracking-normal">
                     {section.desc}
                   </p>
                 </aside>

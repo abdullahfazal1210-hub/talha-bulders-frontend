@@ -5,12 +5,12 @@ import Arrow from "@/app/styles/svg/Arrow.jsx";
 export default function ServiceCard(props) {
   const { title, icon } = { ...props };
   return (
-    <div className="w-full h-full opacity-100 gap-4 rounded-[10px] border border-[#262626] bg-[#1a1a1a] pt-[30px] px-2.5 pb-[30px] flex flex-col items-center justify-center relative">
-      <span>
+    <div className="w-full h-full opacity-100 gap-3 rounded-[8px] border border-[#262626] bg-[#1a1a1a] pt-[14px] px-2 pb-[14px] flex flex-col items-center justify-center relative">
+      <span className="scale-90">
         {icon}
       </span>
-      <p className="font-semibold text-[14px] md:text-base leading-[150%] tracking-normal text-center text-white">{title}</p>
-      <div className="absolute top-2.5 right-2.5 p-2.5">
+      <p className="font-semibold text-xs md:text-[14px] leading-[150%] tracking-normal text-center text-white">{title}</p>
+      <div className="absolute top-1.5 right-1.5 p-1.5 scale-75">
         {" "}
         <Arrow />
       </div>

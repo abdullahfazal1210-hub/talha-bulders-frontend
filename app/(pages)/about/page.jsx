@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from "react";
 
-{/* Final about page  */}
+{/* Final about page  */ }
 import Card from "@/app/components/web/common/Card";
 import StatsCard from "@/app/components/web/common/StatsCard";
 import Message from "@/app/styles/svg/Message.jsx";
@@ -20,7 +20,7 @@ import Image from "next/image";
 function About() {
 
   const [customer, setCustomer] = useState(0);
-  
+
   const card = [
     {
       icon: <StarIcon />,
@@ -30,14 +30,14 @@ function About() {
     },
 
     {
-      icon: <ExcelenceIcon/>,
+      icon: <ExcelenceIcon />,
       key: 2,
       heading: "Excellence",
       desc: "We set the bar high for ourselves. From the properties we list to the services we provide.",
     },
 
     {
-      icon: <ClientIcon/>,
+      icon: <ClientIcon />,
       key: 3,
       heading: "Client-Centric",
       desc: "Your dreams and needs are at the center of our universe. We listen, understand.",
@@ -137,114 +137,113 @@ function About() {
   ];
 
   useEffect(() => {
-      if (customer < 200) {
-        const timer = setTimeout(() => setCustomer(customer + 1), 20);
-        return () => clearTimeout(timer);
-      }
-    }, [customer]);
+    if (customer < 200) {
+      const timer = setTimeout(() => setCustomer(customer + 1), 20);
+      return () => clearTimeout(timer);
+    }
+  }, [customer]);
 
   return (
     <div className="bg-[#141414] ">
       <div className="main-container">
- <div className="sec-one grid grid-cols-1 py-4 px-4 lg:grid-cols-2 md:grid-cols-2">
-  <div className="left  relative md:h-[80vh]  flex justify-center items-center order-2 md:order-1">
-    <div className="grid  gap-4 md:w-[90%] md:h-[60%]">
-      <span className="relative top-4 md:top-7 "><StarsIcon /></span>
-      <h1 className="md:text-4xl ms-2 md:ms-3 text-2xl font-semibold text-white">
-        Our Journey
-      </h1>
-      <p className="md:ms-3 ms-2 font-medium text-base leading-[150%] tracking-normal text-[#999999]">
-        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ullam,
-        doloremque at eum dignissimos voluptates ratione esse. Quidem sit
-        dignissimos sunt corporis quia dolorum? Est quibusdam fugit, eos ex
-        perspiciatis iusto?
-      </p>
+        <div className="sec-one grid grid-cols-1 py-4 px-4 lg:grid-cols-2 md:grid-cols-2">
+          <div className="left  relative md:h-[80vh]  flex justify-center items-center order-2 md:order-1">
+            <div className="grid  gap-4 md:w-[90%] md:h-[60%]">
+              <span className="relative top-4 md:top-7 "><StarsIcon /></span>
+              <h1 className="md:text-3xl ms-2 md:ms-3 text-2xl font-semibold text-white">
+                Our Journey
+              </h1>
+              <p className="md:ms-3 ms-2 font-medium text-sm md:text-[15px] leading-[150%] tracking-normal text-[#999999]">
+                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ullam,
+                doloremque at eum dignissimos voluptates ratione esse. Quidem sit
+                dignissimos sunt corporis quia dolorum? Est quibusdam fugit, eos ex
+                perspiciatis iusto?
+              </p>
 
-      {/* Stats Cards */}
-      <div className='grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-5 text-white'>
-                  {stats.map((stat, index) => (
-                    <div
-                      key={index}
-                      className="grid gap-0.5 px-3 py-3.5 bg-[rgba(26,26,26,1)] border border-[rgba(38,38,38,1)] rounded-lg"
-                    >
-                      <h6 className="font-bold text-center text-[30px] leading-[150%] tracking-normal">
-                        {stat.key === "customer" ? customer : stat.value}+
-                      </h6>
-                      <p className="text-[#999999] text-center font-medium text-base leading-[150%] tracking-normal">
-                        {stat.label}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-    </div>
-  </div>
-
-
-  <div className="right  flex items-center justify-center w-full order-1 md:order-2">
-    <div className="main w-[90%] border rounded-[10px] border-[#4e4c4c7d]">
-      <img
-        className="w-full h-full border-0 object-cover"
-        src="/img/sec-one.png"
-        alt="Section Image"
-      />
-    </div>
-  </div>
-</div>
-
-
-
-       <div className="sec-two  relative grid grid-cols-7 p-4  md:px-10 md:gap-16">
- 
-  <div className="left w-full  col-span-7 md:col-span-3 flex justify-center items-center">
-    <div className="">
-              <StarsIcon />
-
-      <h1 className="md:text-4xl ms-2  md:ms-3 text-2xl font-semibold text-white">
-        Our Values
-      </h1>
-      <p className="text-[#828282] ms-2 w-full  md:ms-3  text-[15px] mt-5">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt rem
-        aut aperiam, dolorem iste dolore modi sed doloribus veniam eveniet
-        doloremque at, rerum corrupti ut neque animi voluptatem itaque! Id?
-      </p>
-    </div>
-  </div>
-
-
-  <div className="text-[#828282] mt-3 col-span-7 md:col-span-4   md:col-start-4 p-1 md:p-2 bg-[#82818113] rounded-xl">
-    <div className="cards px-3 grid rounded-xl border grid-cols-4 border-[#4e4c4c7d] bg-[#111]">
-      {card.map((item, index) => (
-        <React.Fragment key={index}>
-          <div
-            className={`p-6 md:col-span-2 col-span-4 border-b md:border-b-0 border-b-[#302f2f48] ${
-              index % 2 === 1 ? "md:border-l md:border-l-[#4e4c4c7d] mt-3 mb-3" : ""
-            }`}
-          >
-            <Card
-              icon={item.icon}
-              heading={item.heading}
-              desc={item.desc}
-            />
+              {/* Stats Cards */}
+              <div className='grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-5 text-white'>
+                {stats.map((stat, index) => (
+                  <div
+                    key={index}
+                    className="grid gap-0.5 px-3 py-3.5 bg-[rgba(26,26,26,1)] border border-[rgba(38,38,38,1)] rounded-lg"
+                  >
+                    <h6 className="font-bold text-center text-[30px] leading-[150%] tracking-normal">
+                      {stat.key === "customer" ? customer : stat.value}+
+                    </h6>
+                    <p className="text-[#999999] text-center font-medium text-base leading-[150%] tracking-normal">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {index % 2 === 1 && index !== card.length - 1 && (
-            <div className="col-span-4 my-2">
-              <Separator className="md:bg-[#4e4c4c7d] md:h-[1px] w-full" />
+
+          <div className="right  flex items-center justify-center w-full order-1 md:order-2">
+            <div className="main w-[90%] border rounded-[10px] border-[#4e4c4c7d]">
+              <img
+                className="w-full h-full border-0 object-cover"
+                src="/img/sec-one.png"
+                alt="Section Image"
+              />
             </div>
-          )}
-        </React.Fragment>
-      ))}
-    </div>
-  </div>
-</div>
+          </div>
+        </div>
+
+
+
+        <div className="sec-two  relative grid grid-cols-7 p-4  md:px-10 md:gap-16">
+
+          <div className="left w-full  col-span-7 md:col-span-3 flex justify-center items-center">
+            <div className="">
+              <StarsIcon />
+
+              <h1 className="md:text-3xl ms-2  md:ms-3 text-2xl font-semibold text-white">
+                Our Values
+              </h1>
+              <p className="text-[#828282] ms-2 w-full  md:ms-3  text-[15px] mt-5">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt rem
+                aut aperiam, dolorem iste dolore modi sed doloribus veniam eveniet
+                doloremque at, rerum corrupti ut neque animi voluptatem itaque! Id?
+              </p>
+            </div>
+          </div>
+
+
+          <div className="text-[#828282] mt-3 col-span-7 md:col-span-4   md:col-start-4 p-1 md:p-2 bg-[#82818113] rounded-xl">
+            <div className="cards px-3 grid rounded-xl border grid-cols-4 border-[#4e4c4c7d] bg-[#111]">
+              {card.map((item, index) => (
+                <React.Fragment key={index}>
+                  <div
+                    className={`p-6 md:col-span-2 col-span-4 border-b md:border-b-0 border-b-[#302f2f48] ${index % 2 === 1 ? "md:border-l md:border-l-[#4e4c4c7d] mt-3 mb-3" : ""
+                      }`}
+                  >
+                    <Card
+                      icon={item.icon}
+                      heading={item.heading}
+                      desc={item.desc}
+                    />
+                  </div>
+
+                  {index % 2 === 1 && index !== card.length - 1 && (
+                    <div className="col-span-4 my-2">
+                      <Separator className="md:bg-[#4e4c4c7d] md:h-[1px] w-full" />
+                    </div>
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+        </div>
 
 
 
 
         <div className="sec-three mt-8 px-3 md:px-10 text-amber-50   md:h-[60vh]">
           <div className=" ">
-              <StarsIcon />
-            <h1 className="md:text-4xl ms-2 md:ms-3 text-2xl font-semibold  ">
+            <StarsIcon />
+            <h1 className="md:text-3xl ms-2 md:ms-3 text-2xl font-semibold  ">
               Our Achievements
             </h1>
             <p className="text-[#828282] ms-2 md:ms-3 text-[15px] ">
@@ -259,7 +258,7 @@ function About() {
                 className="card bg-[#82818113] p-1 rounded-xl flex col-span-6  md:col-span-2"
               >
                 <div className="md:py-14 md:px-6 p-6 text-[#fcfafa] rounded-xl border border-[#4e4c4c7d] bg-[#111] w-full h-full flex flex-col">
-                  <h1 className="text-2xl">{card.title}</h1>
+                  <h1 className="text-xl md:text-2xl">{card.title}</h1>
                   <p className="text-[#828282] text-[15px] mt-2">{card.desc}</p>
                 </div>
               </div>
@@ -269,7 +268,7 @@ function About() {
 
         <div className="sec-four  text-amber-50 w-full px-3 md:px-10 md:min-h-screen">
           <StarsIcon />
-          <h1 className="text-2xl ms-2 font-semibold md:ms-3 md:text-4xl ">
+          <h1 className="text-2xl ms-2 font-semibold md:ms-3 md:text-3xl ">
             Navigating the Estatein Experience{" "}
           </h1>
           <p className=" text-[15px] ms-2 md:ms-3 text-[#828282]">
@@ -279,7 +278,7 @@ function About() {
 
           <div className="achiv-card mt-5 md:ms-3 grid gap-3 grid-cols-1 md:grid-cols-3  w-full ">
             {achiveCard.map((card, index) => (
-              <div key={index} className={` rounded ${ index > 2 ? "hidden md:block":"block"}`} >
+              <div key={index} className={` rounded ${index > 2 ? "hidden md:block" : "block"}`} >
                 <div className="gradient-border  p-3 ">
                   <div className="step">{card.step}</div>
                 </div>
@@ -293,7 +292,7 @@ function About() {
                       }}
                     ></div>
 
-                    <h1 className="text-2xl">
+                    <h1 className="text-xl md:text-2xl">
                       {card.title}
                     </h1>
                     <p className="text-[15px] text-gray-500 mt-4">
@@ -308,8 +307,8 @@ function About() {
 
         <div className="sec-five px-3 md:px-10  text-amber-50 w-full md:min-h-screen">
           <div className="">
-             <StarsIcon />
-            <h1 className="md:text-4xl ms-2 md:ms-3 text-2xl font-semibold">
+            <StarsIcon />
+            <h1 className="md:text-3xl ms-2 md:ms-3 text-2xl font-semibold">
               Meet the Estain Team
             </h1>
             <p className="text-gray-500 ms-2 md:ms-3 text-[15px]">
@@ -324,7 +323,7 @@ function About() {
                 key={ind}
                 className="card  w-full    bg-[#111] rounded-xl border border-[#2c2c2c] p-8  relative text-white"
               >
-             
+
                 <div className="img w-full h-[250px] overflow-hidden flex justify-center items-center">
                   <Image
                     src={card.img}
@@ -336,11 +335,11 @@ function About() {
                 </div>
 
                 <div className="twitter-icon p-2 px-5 rounded-full top-65 absolute left-1/2 transform -translate-x-1/2  bg-[#703BF7] z-10">
-                    <Twitter/>
-                  
+                  <Twitter />
+
                 </div>
 
-              
+
                 <div className="text-center mt-10">
                   <h1 className="text-lg font-semibold">{card.name}</h1>
                   <p className="text-[#939393] text-[14px]">
@@ -349,16 +348,16 @@ function About() {
 
                   {/* <div className="inp relative mt-3"> */}
                   <div className="border border-gray-700 bg-[#1A1A1A] rounded-4xl  flex justify-between items-center mt-3 relative">
-                  
+
                     <input
                       type="text"
                       placeholder="Say Hello 👋"
                       className="p-3 pl-3 w-full"
                     />
-                 
+
                     <button className="p-2 bg-[#703BF7] me-1 rounded-full">
-                    {/* <button className="p-2 bg-[#703BF7] me-1 rounded-full absolute top-[12px] md:top-[10px] right-1.5"> */}
-                      
+                      {/* <button className="p-2 bg-[#703BF7] me-1 rounded-full absolute top-[12px] md:top-[10px] right-1.5"> */}
+
                       <Send />
 
                     </button>

@@ -15,7 +15,13 @@ function Input({ className, type, prefix, postfix, ...props }) {
         )}
       >
         {prefix}
-        <input type={type} data-slot="input" className={`w-full ${className}`}  {...props} />
+        <input
+          type={type}
+          data-slot="input"
+          className="w-full text-center bg-transparent border-0 outline-none h-full text-inherit placeholder:text-muted-foreground"
+          {...props}
+          value={props.value ?? ""}
+        />
         {postfix}
       </div>
     </>

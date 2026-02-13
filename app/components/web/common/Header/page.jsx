@@ -22,7 +22,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { User, History as HistoryIcon, LogOut, ChevronDown } from 'lucide-react'; // Assuming lucide-react is available or use existing svgs
+import { User, Settings, LogOut, ChevronDown, LayoutDashboard } from 'lucide-react'; // Assuming lucide-react is available or use existing svgs
 
 // header background image
 import headerBg from '@/public/abstract-design.svg'
@@ -42,23 +42,28 @@ export default function Header() {
     const imageParam = urlParams.get("image");
 
     if (nameParam) {
-      localStorage.setItem("userName", nameParam);
-      if (imageParam) localStorage.setItem("userImage", imageParam);
+      sessionStorage.setItem("userName", nameParam);
+      if (imageParam) sessionStorage.setItem("userImage", imageParam);
 
       // Clean up URL
       const newUrl = window.location.pathname;
       window.history.replaceState({}, document.title, newUrl);
     }
 
-    const userName = localStorage.getItem("userName");
-    const userImg = localStorage.getItem("userImage");
-    // Check cookie existence roughly
-    // Cookie is httpOnly so we can't check it in JS. 
-    // We rely on localStorage for UI state.
-    if (userName) {
-      setUser(userName);
-      setUserImage(userImg);
-    }
+    const fetchUserData = () => {
+      const userName = sessionStorage.getItem("userName");
+      const userImg = sessionStorage.getItem("userImage");
+      if (userName) {
+        setUser(userName);
+        setUserImage(userImg);
+      }
+    };
+
+    fetchUserData();
+
+    // Listen for changes in sessionStorage/localStorage from other components (like Dashboard)
+    window.addEventListener('storage', fetchUserData);
+    return () => window.removeEventListener('storage', fetchUserData);
   }, []);
 
   const handleLogout = async () => {
@@ -71,9 +76,9 @@ export default function Header() {
     }
 
     // Clear Client State
-    localStorage.removeItem("userName");
-    localStorage.removeItem("userImage");
-    localStorage.removeItem("returnUrl");
+    sessionStorage.removeItem("userName");
+    sessionStorage.removeItem("userImage");
+    sessionStorage.removeItem("returnUrl");
     localStorage.removeItem("savedClientNeed");
     localStorage.removeItem("savedPropertyRequest");
 
@@ -102,7 +107,7 @@ export default function Header() {
   const links = [
     { href: "/", label: "Home" },
     { href: "/about", label: "About Us" },
-    { href: "/properties", label: "Properties" },
+    { href: "/properties", label: "Projects" },
     { href: "/service", label: "Services" },
     { href: "/contact", label: "Contact Us" },
   ];
@@ -110,7 +115,7 @@ export default function Header() {
   const moblinks = [
     { href: "/", label: "Home" },
     { href: "/about", label: "About Us" },
-    { href: "/properties", label: "Properties" },
+    { href: "/properties", label: "Projects" },
     { href: "/service", label: "Services" },
     { href: "/contact", label: "Contact Us" },
   ];
@@ -125,26 +130,26 @@ export default function Header() {
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat',
           }}
-          className='w-full flex items-center justify-center py-4 px-8 md:py-4 border-b border-[rgba(38,38,38,1)] bg-[rgba(26,26,26,1)] text-white'
+          className='w-full flex items-center justify-center py-1.5 px-6 border-b border-[rgba(38,38,38,1)] bg-[rgba(26,26,26,1)] text-white relative'
         >
-          <p className='text-center px-4'>✨Discover Your Dream Property with Estatein <span className='underline'>Learn More</span></p>
-          <div className='bg-[rgba(255,255,255,0.1)] rounded-[75px] p-1 cursor-pointer absolute right-4'>
+          <p className='text-center px-4 text-[13px]'>✨Discover Your Dream Property with Talha Builders <span className='underline cursor-pointer'>Learn More</span></p>
+          <div className='bg-[rgba(255,255,255,0.1)] rounded-full p-1 cursor-pointer absolute right-4 hover:bg-[rgba(255,255,255,0.2)] transition-colors'>
             <Cancel onClick={handleCancelClick} />
           </div>
         </div> : ""}
 
-        <nav className='w-full relative flex px-4 py-3 md:px-16 md:py-4 bg-[rgba(26,26,26,1)] text-white'>
-          <div className='w-3/4 md:w-1/4 flex items-center justify-start gap-2 lg:gap-4 font-semibold '>
-            <Image className='w-[48px] h-[48px] mix-blend-color' src={Logo} alt='Logo' />
+        <nav className='w-full relative flex px-4 py-1.5 md:px-6 md:py-2 bg-[rgba(26,26,26,1)] text-white items-center'>
+          <div className='w-auto flex items-center justify-start gap-2 font-bold text-xs uppercase tracking-tight'>
+            <Image className='w-[30px] h-[30px] mix-blend-color' src={Logo} alt='Logo' />
             Talha Builders
           </div>
-          <ul className='hidden w-1/2 md:flex items-center gap-5 justify-center'>
+          <ul className='hidden w-[62%] md:flex items-center gap-2 justify-center'>
             {links.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   prefetch={true}
-                  className="text-sm text-white px-5 py-3 rounded-lg font-medium"
+                  className="text-[13px] text-white px-2.5 py-1 rounded-md font-medium transition-all"
                   style={pathname === link.href ? activeStyle : inactiveStyle
                   }
                 >
@@ -158,19 +163,29 @@ export default function Header() {
               <DropdownMenu>
                 <DropdownMenuTrigger className="flex items-center gap-2 outline-none cursor-pointer">
                   {userImage ? (
-                    <img src={userImage} alt={user} className="w-10 h-10 rounded-full border-2 border-[#703bf7] object-cover" />
+                    <img src={userImage} alt={user} className="w-8 h-8 rounded-full border-2 border-[#703bf7] object-cover" />
                   ) : (
-                    <div className="w-10 h-10 rounded-full bg-[#703bf7] flex items-center justify-center text-white font-bold">
+                    <div className="w-8 h-8 rounded-full bg-[#703bf7] flex items-center justify-center text-white font-bold text-sm">
                       {user.charAt(0).toUpperCase()}
                     </div>
                   )}
-                  <span className='text-white font-medium'>{user}</span>
-                  <ChevronDown size={16} className="text-[#999999]" />
+                  <span className='text-white font-medium text-sm'>{user}</span>
+                  <ChevronDown size={14} className="text-[#999999]" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-48 bg-[#1A1A1A] border border-[#262626] text-white">
                   <DropdownMenuItem className="cursor-pointer hover:bg-[#262626] focus:bg-[#262626]" asChild>
-                    <Link href="/history" prefetch={true} className="flex items-center gap-2 w-full">
-                      <HistoryIcon size={16} /> History
+                    <Link href="/userDashboard" prefetch={true} className="flex items-center gap-2 w-full">
+                      <LayoutDashboard size={16} /> Dashboard
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="cursor-pointer hover:bg-[#262626] focus:bg-[#262626]" asChild>
+                    <Link href="/userDashboard?tab=profile" prefetch={true} className="flex items-center gap-2 w-full">
+                      <User size={16} /> Profile
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="cursor-pointer hover:bg-[#262626] focus:bg-[#262626]" asChild>
+                    <Link href="/settings" prefetch={true} className="flex items-center gap-2 w-full">
+                      <Settings size={16} /> Settings
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator className="bg-[#262626]" />
@@ -224,21 +239,31 @@ export default function Header() {
               ))}
               {user ? (
                 <>
-                  <li className="w-full text-md text-white px-5 py-3 rounded-lg font-medium text-center">
-                    <Link href="/history" prefetch={true} className="flex items-center justify-center gap-2" onClick={() => setIsOpen(false)}>
-                      <HistoryIcon size={16} /> History
+                  <li className="w-full text-md text-white text-[16px] px-5 py-3 rounded-lg font-medium text-center">
+                    <Link href="/userDashboard" prefetch={true} className="flex items-center justify-center gap-2" onClick={() => setIsOpen(false)}>
+                      <LayoutDashboard size={16} /> Dashboard
+                    </Link>
+                  </li>
+                  <li className="w-full text-md text-white text-[16px] px-5 py-3 rounded-lg font-medium text-center">
+                    <Link href="/userDashboard?tab=profile" prefetch={true} className="flex items-center justify-center gap-2" onClick={() => setIsOpen(false)}>
+                      <User size={16} /> Profile
+                    </Link>
+                  </li>
+                  <li className="w-full text-md text-white text-[16px] px-5 py-3 rounded-lg font-medium text-center">
+                    <Link href="/settings" prefetch={true} className="flex items-center justify-center gap-2" onClick={() => setIsOpen(false)}>
+                      <Settings size={16} /> Settings
                     </Link>
                   </li>
                   <li className="w-full flex flex-col items-center gap-2 border-t border-[rgba(38,38,38,1)] pt-4">
                     {userImage && (
-                      <img src={userImage} alt={user} className="w-16 h-16 rounded-full border-2 border-[#703bf7] object-cover mb-2" />
+                      <img src={userImage} alt={user} className="w-10 h-10 rounded-full border-2 border-[#703bf7] object-cover mb-2" />
                     )}
                     <span className='text-sm text-[#999999]'>Signed in as {user}</span>
                     <button
                       onClick={handleLogout}
-                      className="flex items-center gap-2 text-md text-white px-5 py-3 rounded-lg font-medium text-center hover:bg-[rgba(38,38,38,1)] text-red-500"
+                      className="flex items-center gap-2 text-md px-5 py-3 rounded-lg font-medium text-center hover:bg-[rgba(38,38,38,1)] text-red-500"
                     >
-                      <LogOut size={16} />
+                      <LogOut size={14} />
                       Logout
                     </button>
                   </li>

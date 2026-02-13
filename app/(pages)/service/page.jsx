@@ -25,27 +25,27 @@ import Strategy from "@/app/styles/svg/Strategy";
 
 export default function Service() {
   const informDecisions = [
-  {
-    "title": "Market Insight",
-    "icon": <Chart />,
-    "description": "Stay ahead of market trends with our expert Market Analysis. We provide in-depth insights into real estate market conditions"
-  },
-  {
-    "title": "ROI Assessment",
-    "icon": <ROI/>,
-    "description": "Make investment decisions with confidence. Our ROI Assessment services evaluate the potential returns on your investments"
-  },
-  {
-    "title": "Customized Strategies",
-    "icon": <Strategy/>,
-    "description": "Every investor is unique, and so are their goals. We develop Customized Investment Strategies tailored to your specific needs"
-  },
-  {
-    "title": "Diversification Mastery",
-    "icon": <SunriseIcon />,
-    "description": "Diversify your real estate portfolio effectively. Our experts guide you in spreading your investments across various property types and locations"
-  }
-]
+    {
+      "title": "Market Insight",
+      "icon": <Chart />,
+      "description": "Stay ahead of market trends with our expert Market Analysis. We provide in-depth insights into real estate market conditions"
+    },
+    {
+      "title": "ROI Assessment",
+      "icon": <ROI />,
+      "description": "Make investment decisions with confidence. Our ROI Assessment services evaluate the potential returns on your investments"
+    },
+    {
+      "title": "Customized Strategies",
+      "icon": <Strategy />,
+      "description": "Every investor is unique, and so are their goals. We develop Customized Investment Strategies tailored to your specific needs"
+    },
+    {
+      "title": "Diversification Mastery",
+      "icon": <SunriseIcon />,
+      "description": "Diversify your real estate portfolio effectively. Our experts guide you in spreading your investments across various property types and locations"
+    }
+  ]
 
   const content = [
     {
@@ -129,7 +129,7 @@ export default function Service() {
 
   return (
     <main id="page-4" className="">
-      <section className="bg-[#141414] bg-[linear-gradient(95.93deg,#262626_-26.82%,rgba(38,38,38,0)_40.46%)] border-b px-5 py-5 border-b-[#262626] md:pr-40 md:pl-16 md:py-24">
+      <section className="bg-[#141414] bg-[linear-gradient(95.93deg,#262626_-26.82%,rgba(38,38,38,0)_40.46%)] border-b px-5 py-5 border-b-[#262626] md:pr-32 md:pl-10 md:py-20">
         <HeroSection title={content[0].title} desc={content[0].desc} />
       </section>
 
@@ -148,16 +148,16 @@ export default function Service() {
         <div className=" md:pr-40 md:pl-16 px-5 py-12 ">
           <StarsIcon />
 
-          <h1 className="md:text-4xl ms-2  md:ms-3 text-2xl font-semibold text-white">
+          <h1 className="md:text-3xl ms-2  md:ms-3 text-2xl font-semibold text-white">
             Unlock Property Value
           </h1>
           <p className="text-[#828282] ms-2 md:w-[80%]  md:ms-3  text-[15px] mt-5">
-            {}
+            { }
             Selling your property should be a rewarding experience, and at
             Estatein, we make sure it is. <span className="hidden md:block"> Our Property Selling Service is
-            designed to maximize the value of your property, ensuring you get
-            the best deal possible. Explore the categories below to see how we
-            can help you at every step of your selling journey. </span>
+              designed to maximize the value of your property, ensuring you get
+              the best deal possible. Explore the categories below to see how we
+              can help you at every step of your selling journey. </span>
           </p>
         </div>{" "}
         <div className="cards px-5 grid md:px-20 md:gap-6 gap-3 md:mt-7 grid-cols-9">
@@ -205,7 +205,7 @@ export default function Service() {
         <div className=" md:pr-40 md:pl-16 py-5 px-5  md:py-12 ">
           <StarsIcon />
 
-          <h1 className="md:text-4xl ms-2  md:ms-3 text-2xl font-semibold text-white">
+          <h1 className="md:text-3xl ms-2  md:ms-3 text-2xl font-semibold text-white">
             Effortless Property Management
           </h1>
           <p className="text-[#828282] ms-2  md:w-[80%]  md:ms-3 text-[15px] mt-5">
@@ -257,11 +257,11 @@ export default function Service() {
 
       <section className="section-3  bg-[#141414] ">
         <div className="grid grid-cols-12 ">
-          
+
           <div className=" md:col-span-5 mt-14 col-span-12 md:pr-40 md:pl-16 px-3 md:py-12 ">
-             <StarsIcon />
+            <StarsIcon />
             <div className="">
-              <h1 className="md:text-4xl mt-1 ms-2 text-white   md:ms-3 text-2xl font-semibold">
+              <h1 className="md:text-3xl mt-1 ms-2 text-white   md:ms-3 text-2xl font-semibold">
                 Smart Investments, informed Decision
               </h1>
               <p className="text-[#828282] ms-2  mt-4 text-[15px]  md:ms-3">
@@ -271,13 +271,13 @@ export default function Service() {
               </p>
             </div>
 
-            <div  style={{
-                backgroundImage: "url('/abstract-design.svg')",
-                backgroundSize: "cover",
-                backgroundPosition: "center",
-                backgroundRepeat: "no-repeat",
-               
-              }} className=" py-12 mt-10 rounded-xl bg-[#82818113]  border-[#262626] border p-6 text-white">
+            <div style={{
+              backgroundImage: "url('/abstract-design.svg')",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              backgroundRepeat: "no-repeat",
+
+            }} className=" py-12 mt-10 rounded-xl bg-[#82818113]  border-[#262626] border p-6 text-white">
               <h1 className="text-xl ">Unlock Your Investment Potential</h1>
               <p className="mt-7 text-[15px]">
                 Explore our Property Management Service categories and let us
@@ -291,17 +291,17 @@ export default function Service() {
           </div>
           <div className="md:col-span-7 col-span-12 mt-5 w-full md:mt-20 px-5 me-10   ">
             <div className=" grid grid-cols-12  rounded-xl bg-[#82818113] p-2 gap-2">
-             {informDecisions.map((card, ind) => (
-            <div className=" md:col-span-6 col-span-12  border    rounded-xl " key={ind}>
-              <ServicePageCard
-                description={card.description}
-                className = "md:py-7 h-full border border-[#262626]  bg-[#141414]"
-                icon={card.icon}
-                title={card.title}
-              />
+              {informDecisions.map((card, ind) => (
+                <div className=" md:col-span-6 col-span-12  border    rounded-xl " key={ind}>
+                  <ServicePageCard
+                    description={card.description}
+                    className="md:py-7 h-full border border-[#262626]  bg-[#141414]"
+                    icon={card.icon}
+                    title={card.title}
+                  />
+                </div>
+              ))}
             </div>
-          ))}
-          </div>
           </div>
         </div>
       </section>

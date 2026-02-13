@@ -22,9 +22,7 @@ import { Button } from "@/components/ui/button";
 // Icons
 import StarIcon from "@/app/styles/svg/StarsIcon.jsx";
 import LocationIcon from "@/app/styles/svg/LocationIcon.jsx";
-import BedroomIcon from "@/app/styles/svg/BedroomIcon";
-import BathroomIcon from "@/app/styles/svg/BathroomIcon";
-import AreaIcon from "@/app/styles/svg/Area.jsx";
+
 import Lightning from "@/app/styles/svg/Lightning.jsx";
 
 // Images
@@ -32,8 +30,7 @@ import houseImage from "@/public/img/house-image.png";
 
 // fetch data
 import getBlog from "@/app/action/getBlogs.js";
-import getPropertys from "@/app/action/getProperty";
-import { getProperty } from "@/app/(pages)/api/hello";
+import { staticPropertyData } from "@/app/data/properties.js";
 
 export default function Detailed() {
   const { id } = useParams();
@@ -51,16 +48,8 @@ export default function Detailed() {
   const [propertyStatus, setPropertyStatus] = useState({ status: "Available" });
 
   useEffect(() => {
-
-    const fetchStatus = async () => {
-      try {
-        const res = await axios.get(`${process.env.NEXT_PUBLIC_BACKEND_URL}/property/status/${id}`, { withCredentials: true });
-        setPropertyStatus(res.data);
-      } catch (error) {
-        console.error("Failed to fetch property status", error);
-      }
-    };
-    if (id) fetchStatus();
+    // Simulate status fetch or just set default
+    setPropertyStatus({ status: "Available" });
   }, [id]);
 
   const checkLogin = () => {
@@ -209,16 +198,13 @@ export default function Detailed() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [resBlog, resProperties] = await Promise.all([
-          getBlog(),
-          getPropertys()
-        ]);
-
+        const resBlog = await getBlog();
         setBlogData(resBlog.data || resBlog);
 
-        if (resProperties) {
-          const data = resProperties.filter((item) => item._id == id);
-          setProperty(data);
+        // Fetch Static Property
+        const found = staticPropertyData.find(p => p._id === id);
+        if (found) {
+          setProperty([found]);
         }
       } catch (err) {
         // console.error("Error fetching data:", err);
@@ -339,44 +325,6 @@ export default function Detailed() {
                   )}
                 </p>
               </div>
-              <div className="border-t border-t-[rgba(38,38,38,1)] pt-4 grid grid-cols-2 md:flex gap-3 justify-evenly">
-                <div className="grid gap-2 ">
-                  <span className="flex items-center gap-1 text-[rgba(153,153,153,1)] font-medium text-[14px] leading-[150%] tracking-[0]">
-                    <BedroomIcon color="rgba(153,153,153,1)" />
-                    Bedroom
-                  </span>
-                  <p className="text-[rgba(255,255,255,1)] font-semibold text-[20px] leading-[150%] tracking-[0]">
-                    {property[0]?.no_of_bedroom || (
-                      <Skeleton className="h-4 w-[200px]" />
-                    )}
-                  </p>
-                </div>
-                <span className="hidden md:block h-full border border-[rgba(38,38,38,1)]"></span>
-                <div className="grid gap-2 ">
-                  <span className="flex items-center gap-1 text-[rgba(153,153,153,1)] font-medium text-[14px] leading-[150%] tracking-[0]">
-                    <BathroomIcon color="rgba(153,153,153,1)" />
-                    Bathroom
-                  </span>
-                  <p className="text-[rgba(255,255,255,1)] font-semibold text-[20px] leading-[150%] tracking-[0]">
-                    {property[0]?.no_of_bathroom || (
-                      <Skeleton className="h-4 w-[200px]" />
-                    )}
-                  </p>
-                </div>
-                <span className="hidden md:block h-full border border-[rgba(38,38,38,1)]"></span>
-                <div className="grid gap-2 col-span-2 md:col-auto">
-                  <span className="flex items-center gap-1 text-[rgba(153,153,153,1)] font-medium text-[14px] leading-[150%] tracking-[0]">
-                    <AreaIcon />
-                    Area
-                  </span>
-                  <p className="text-[rgba(255,255,255,1)] font-semibold text-[20px] leading-[150%] tracking-[0]">
-                    {property[0]?.size || (
-                      <Skeleton className="h-4 w-[200px]" />
-                    )} Square Feet
-
-                  </p>
-                </div>
-              </div>
             </article>
           </div>
         </div>
@@ -398,7 +346,7 @@ export default function Detailed() {
             ))}
           </div>
         </article>
-      </section>
+      </section >
 
       <section className="w-full grid md:grid-cols-[40%_1fr] bg-[rgb(20,20,20)] gap-6 md:gap-20 px-4 md:px-16 py-6 md:py-10">
         <div className="w-full grid h-fit">
@@ -898,47 +846,49 @@ export default function Detailed() {
         </div>
       </section>
 
-      {content.map((section, idx) => (
-        <section
-          key={idx}
-          className="w-full grid bg-[rgb(20,20,20)] gap-6 px-4 py-6 md:px-16 md:py-10"
-        >
-          <div className="w-full grid">
-            {/* Header */}
-            <StarIcon />
-            <div className="w-full flex flex-col md:flex-row items-center justify-between gap-4">
-              <aside className="w-full grid gap-1 md:max-w-5xl">
-                <h1 className="font-semibold text-[28px] md:text-[38px] leading-[150%] tracking-normal text-white">
-                  {section.title}
-                </h1>
-                <p className="text-[#999999] font-medium text-[14px] md:text-base leading-[150%] tracking-normal">
-                  {section.desc}
-                </p>
-              </aside>
+      {
+        content.map((section, idx) => (
+          <section
+            key={idx}
+            className="w-full grid bg-[rgb(20,20,20)] gap-6 px-4 py-6 md:px-16 md:py-10"
+          >
+            <div className="w-full grid">
+              {/* Header */}
+              <StarIcon />
+              <div className="w-full flex flex-col md:flex-row items-center justify-between gap-4">
+                <aside className="w-full grid gap-1 md:max-w-5xl">
+                  <h1 className="font-semibold text-[28px] md:text-[38px] leading-[150%] tracking-normal text-white">
+                    {section.title}
+                  </h1>
+                  <p className="text-[#999999] font-medium text-[14px] md:text-base leading-[150%] tracking-normal">
+                    {section.desc}
+                  </p>
+                </aside>
 
-              <aside className="flex items-center gap-3">
-                <Button asChild>
-                  <Link
-                    href="/about"
-                    className="border border-[rgba(38,38,38,1)] text-white px-5 py-3.5 font-medium text-sm leading-[150%] tracking-normal"
-                  >
-                    {section.button}
-                  </Link>
-                </Button>
-              </aside>
+                <aside className="flex items-center gap-3">
+                  <Button asChild>
+                    <Link
+                      href="/about"
+                      className="border border-[rgba(38,38,38,1)] text-white px-5 py-3.5 font-medium text-sm leading-[150%] tracking-normal"
+                    >
+                      {section.button}
+                    </Link>
+                  </Button>
+                </aside>
+              </div>
             </div>
-          </div>
 
-          {/* Slider */}
-          <div className="w-full grid grid-cols-3">
-            <Slider type={section.type} data={section.data} />
-          </div>
-        </section>
-      ))}
+            {/* Slider */}
+            <div className="w-full grid grid-cols-3">
+              <Slider type={section.type} data={section.data} />
+            </div>
+          </section>
+        ))
+      }
       <LoginModal
         isOpen={isLoginModalOpen}
         onClose={() => setIsLoginModalOpen(false)}
       />
-    </main>
+    </main >
   );
 }

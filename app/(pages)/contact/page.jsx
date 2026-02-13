@@ -104,7 +104,7 @@ export default function Contact() {
   return (
     <main id='page-4'>
       {/* Hero Section */}
-      <section className="bg-[#141414] md:pr-32 md:pl-16 md:py-24 px-4 py-12">
+      <section className="bg-[#141414] md:pr-32 md:pl-10 md:py-20 px-4 py-10">
         <HeroSection title={content[0].title} desc={content[0].desc} />
       </section>
 
@@ -119,7 +119,7 @@ export default function Contact() {
       <section className="w-full bg-[rgb(20,20,20)] gap-10 px-4 md:px-16 py-10 grid">
         <div>
           <StarIcon />
-          <h1 className="font-semibold text-[28px] md:text-[38px] text-white">Let's Connect</h1>
+          <h1 className="font-semibold text-[24px] md:text-[32px] text-white">Let's Connect</h1>
         </div>
 
         <form className="w-full mx-auto grid gap-6 p-5 md:p-8 rounded-2xl border border-[#262626] shadow-lg" onSubmit={handleForm}>
